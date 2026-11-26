@@ -5,10 +5,10 @@
   <img src="https://img.shields.io/badge/App-Flutter-02569B?style=for-the-badge&logo=flutter" />
   <img src="https://img.shields.io/badge/Cloud-Firebase-FFCA28?style=for-the-badge&logo=firebase" />
   <img src="https://img.shields.io/badge/AI-Groq%20LLaMA-FF6B35?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Hackathon-HACKSAGON%202025%20Finalist-gold?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Hackathon-HACKSAGON%202026%20Finalist-gold?style=for-the-badge" />
 </p>
 
-> 🏆 **HACKSAGON 2025-26 Finalist** — ABV-IIITM Gwalior  
+> 🏆 **HACKSAGON 2026 Finalist** (2,100+ registered teams) — ABV-IIITM Gwalior  
 > Built by **Ayush Joshi Thayyil**, **Aryan Patel**, **Anshuman Upadhyay** and **Rishav Kumar**
 > 
 > **APK DOWNLOAD LINK ->https://drive.google.com/file/d/1P2wZZLrQBbzXlT1FVmcOAoikv8oMyUHn/view?usp=sharing**
@@ -48,6 +48,9 @@ The system consists of three layers:
 1. **Hardware Node** — ESP32 + ADS1115 sensing voltage, current, and leakage in real time
 2. **Cloud Backend** — Firebase Realtime Database for live sync, relay control, and fault state
 3. **Flutter Mobile App** — Full-featured dashboard with charts, controls, AI analysis, and alerts
+
+
+<table><tr><td align="center"><img src="docs/images/hw_installed_db.jpg" width="260" alt="hw_installed_db"><br><sub>The node installed in a real distribution board</sub></td><td align="center"><img src="docs/images/hw_node_board.jpg" width="260" alt="hw_node_board"><br><sub>ESP32 + ADS1115 sensing board with TFT display</sub></td><td align="center"><img src="docs/images/app_home_dashboard.jpg" width="260" alt="app_home_dashboard"><br><sub>Live dashboard: voltage, current, leakage per circuit</sub></td></tr></table>
 
 ---
 
@@ -205,6 +208,10 @@ Each fault type has a distinct buzzer pattern so the sound alone identifies the 
 
 The mobile app is built with Flutter and connects to Firebase RTDB for live data streaming.
 
+
+<table><tr><td align="center"><img src="docs/images/app_splash.jpg" width="200" alt="app_splash"><br><sub>Splash</sub></td><td align="center"><img src="docs/images/app_onboarding_monitor.jpg" width="200" alt="app_onboarding_monitor"><br><sub>Onboarding</sub></td><td align="center"><img src="docs/images/app_onboarding_ai.jpg" width="200" alt="app_onboarding_ai"><br><sub>AI that learns your home</sub></td><td align="center"><img src="docs/images/app_onboarding_setup.jpg" width="200" alt="app_onboarding_setup"><br><sub>Set up in 3 minutes</sub></td></tr></table>
+<table><tr><td align="center"><img src="docs/images/app_setup_connect.jpg" width="200" alt="app_setup_connect"><br><sub>Device setup: connect to the node</sub></td><td align="center"><img src="docs/images/app_setup_wifi.jpg" width="200" alt="app_setup_wifi"><br><sub>Device setup: Wi-Fi details</sub></td><td align="center"><img src="docs/images/app_history_live.jpg" width="200" alt="app_history_live"><br><sub>History: live circuit</sub></td><td align="center"><img src="docs/images/app_history_energy.jpg" width="200" alt="app_history_energy"><br><sub>History: energy and cost</sub></td></tr></table>
+
 ### Screens
 
 - **Dashboard** — Live gauges for voltage, current, power, and energy cost
@@ -295,6 +302,9 @@ Firebase.RTDB.beginStream(&streamData2, "/device_001/relay/circuit_2");
 
 The Circuit Analyzer is the flagship AI feature — it makes home electrical diagrams understandable to anyone.
 
+
+<table><tr><td align="center"><img src="docs/images/app_circuit_analyzer.jpg" width="240" alt="app_circuit_analyzer"><br><sub>Upload a circuit schedule (camera, gallery, PDF)</sub></td></tr></table>
+
 ### How It Works
 
 ```
@@ -353,6 +363,9 @@ Where:
 
 The Energy Coach continuously computes an EWMA baseline of your home's power consumption. When the current reading deviates significantly from the EWMA baseline (beyond a configurable threshold), it flags it as abnormal behaviour.
 
+
+<table><tr><td align="center"><img src="docs/images/app_energy_coach_learning.jpg" width="200" alt="app_energy_coach_learning"><br><sub>EWMA learning per circuit</sub></td><td align="center"><img src="docs/images/app_energy_calibration.jpg" width="200" alt="app_energy_calibration"><br><sub>Baseline calibration settings</sub></td><td align="center"><img src="docs/images/app_energy_coach_insights.jpg" width="200" alt="app_energy_coach_insights"><br><sub>AI insights: highest consumer, left-on patterns</sub></td></tr></table>
+
 **Examples of what it catches:**
 - A heater or iron left ON overnight — power doesn't drop to idle as expected
 - A sudden unexplained load appearing after midnight
@@ -364,6 +377,9 @@ This allows the system to **alert users before their electricity bill arrives**,
 ---
 
 ## ⚙️ Motor Health & Predictive Maintenance
+
+
+<table><tr><td align="center"><img src="docs/images/app_motor_health.jpg" width="240" alt="app_motor_health"><br><sub>Motor health score and power factor per circuit</sub></td></tr></table>
 
 ### The Problem with Motors
 
@@ -391,6 +407,9 @@ This shifts maintenance from **reactive** (replace after failure) to **predictiv
 ---
 
 ## 🚨 Fault Detection Engine
+
+
+<table><tr><td align="center"><img src="docs/images/app_neutral_monitor.jpg" width="200" alt="app_neutral_monitor"><br><sub>Neutral / earth-leakage monitor</sub></td><td align="center"><img src="docs/images/app_fault_simulation.jpg" width="200" alt="app_fault_simulation"><br><sub>Fault simulation (test mode)</sub></td><td align="center"><img src="docs/images/app_alerts.jpg" width="200" alt="app_alerts"><br><sub>Alerts centre</sub></td></tr></table>
 
 ### Thresholds
 
@@ -434,6 +453,9 @@ bool shouldTripRelay(String fault) {
 ## 📦 Offline Mode & Data Caching
 
 A key design goal was that the device must continue working **without internet**. Adhunik Yantra achieves full offline operation:
+
+
+<table><tr><td align="center"><img src="docs/images/app_settings.jpg" width="220" alt="app_settings"><br><sub>Settings: online status and cached data</sub></td></tr></table>
 
 | Function | Offline Behaviour |
 |---|---|
